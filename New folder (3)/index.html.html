@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FSc Pre-Engineering | The Quantum Terminal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght=400;600;700&family=Plus+Jakarta+Sans:wght=400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* THEME: Quantum Neon (Physics & Tech Core Vibe) */
+        :root {
+            --bg-dark: #060913;       /* Deep Void Black/Blue */
+            --bg-card: #0f172a;       /* Dark Slate Core */
+            --accent: #10b981;        /* Quantum Emerald Green */
+            --accent-glow: #6366f1;   /* High-Voltage Indigo */
+            --accent-gold: #f59e0b;   /* Kinetic Amber */
+            --text-main: #f8fafc;     /* Clean White */
+            --text-muted: #94a3b8;    /* Signal Gray */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            letter-spacing: -0.5px;
+        }
+
+        .section-title span {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px 20px;
+            background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.1), transparent),
+                        radial-gradient(circle at bottom left, rgba(99, 102, 241, 0.1), transparent),
+                        linear-gradient(rgba(6, 9, 19, 0.85), rgba(6, 9, 19, 0.98)),
+                        url('https://images.unsplash.com/photo-1614064641938-3bbee52942c7?q=80&w=1000') no-repeat center center/cover;
+        }
+
+        .badge {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(99, 102, 241, 0.15));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--accent);
+            margin-bottom: 25px;
+            font-family: 'Space Grotesk', sans-serif;
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.15);
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, var(--accent), var(--accent-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            color: var(--text-muted);
+            max-width: 550px;
+            margin-bottom: 35px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent), #059669);
+            color: var(--bg-dark);
+            padding: 14px 32px;
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.25);
+            width: 100%;
+            max-width: 280px;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--accent-glow), #4f46e5);
+            color: white;
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.25);
+            margin: 0 auto;
+            display: block;
+        }
+
+        /* Media Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 280px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+        }
+
+        .gallery-item img, .gallery-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .video-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(6, 9, 19, 0.75);
+            border: 1px solid var(--accent-glow);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            font-family: 'Space Grotesk', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .gallery-item:active {
+            transform: scale(0.95);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+        }
+
+        /* DEVELOPER SECTION STYLES */
+        .developer-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        
+        .developer-card {
+            background: linear-gradient(145deg, var(--bg-card), rgba(16, 185, 129, 0.05));
+            border: 2px solid rgba(16, 185, 129, 0.4);
+            border-radius: 28px;
+            padding: 35px;
+            text-align: center;
+            max-width: 550px;
+            width: 100%;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 25px rgba(16, 185, 129, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .developer-card::before {
+            content: 'CORE ARCHITECT';
+            position: absolute;
+            top: 15px;
+            left: -30px;
+            background: var(--accent-gold);
+            color: var(--bg-dark);
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 4px 30px;
+            transform: rotate(-45deg);
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .dev-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            border: 4px solid var(--bg-dark);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--bg-dark);
+        }
+
+        .dev-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .dev-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 5px;
+        }
+
+        .dev-role {
+            font-size: 0.85rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .dev-bio {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        /* FRIENDS NICKNAMES MATRIX */
+        .friends-wrapper {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            margin-top: 30px;
+        }
+
+        .friends-wrapper.show {
+            max-height: 3000px;
+        }
+
+        .matrix-container {
+            width: 100%;
+            overflow-x: auto;
+            background-color: var(--bg-card);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 10px;
+        }
+
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .matrix-table th, .matrix-table td {
+            padding: 18px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .matrix-table th {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            background-color: rgba(6, 9, 19, 0.4);
+        }
+
+        .matrix-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .friend-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .friend-nickname {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--accent-gold);
+            padding: 4px 14px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            font-family: 'Space Grotesk', sans-serif;
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        /* Message Board */
+        .board-container {
+            background-color: var(--bg-card);
+            padding: 25px 20px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #cbd5e1;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--bg-dark);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            color: white;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .messages-list {
+            margin-top: 25px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .msg-item {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 16px;
+            border-radius: 16px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--accent-gold);
+            font-size: 0.95rem;
+            animation: slideIn 0.3s ease-out;
+            word-wrap: break-word;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* LIGHTBOX MODAL CSS */
+        .quantum-lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(6, 9, 19, 0.95);
+            z-index: 9999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .quantum-lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content-wrapper {
+            position: relative;
+            max-width: 85%;
+            max-height: 80%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox-img, .lightbox-video {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            color: var(--text-main);
+            font-size: 40px;
+            font-weight: 300;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .lightbox-close:hover {
+            color: var(--accent);
+        }
+
+        .lightbox-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-main);
+            font-size: 60px;
+            font-weight: 300;
+            cursor: pointer;
+            user-select: none;
+            padding: 0 20px;
+            transition: color 0.3s;
+        }
+
+        .lightbox-arrow:hover {
+            color: var(--accent);
+        }
+
+        .arrow-left { left: 5px; }
+        .arrow-right { right: 5px; }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        /* Desktop Screens Scaling */
+        @media (min-width: 640px) {
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 1024px) {
+            .hero h1 { font-size: 4rem; }
+            .hero p { font-size: 1.15rem; }
+            .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+            .board-container { padding: 40px; max-width: 700px; margin: 0 auto; }
+            .section-title { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="badge">FSc PRE-ENGINEERING | 2024 - 2026</div>
+        <h1>The Engineering <br><span class="gradient-text">Terminal</span></h1>
+        <p>Physics labs ki crash-testing se lekar Last Day farewell ke emotional breakdowns tak... Hamare batch ke thermodynamics ka core circuit hamesha top tier hi raha. Logs compile ho chuke hain!</p>
+        <a href="#memories" class="btn">View Logs</a>
+    </header>
+
+    <section id="memories">
+        <h2 class="section-title">Kinetic <span>Memories & Logs</span></h2>
+        <div class="gallery-grid">
+            <div class="gallery-item" data-type="image">
+                <img src="abc.jpg" alt="Last Day Celebration">
+            </div>
+            <div class="gallery-item" data-type="image">
+                <img src="fff.jpg" alt="Physics Lab Terminal">
+            </div>
+            <div class="gallery-item" data-type="image">
+                <img src="lll.jpeg" alt="Exam Center Horizon">
+            </div>
+            <div class="gallery-item" data-type="video">
+                <span class="video-badge">Farewell Video</span>
+                <video src="rrr.mp4" muted loop playsinline></video>
+            </div>
+            <div class="gallery-item" data-type="video">
+                <span class="video-badge">Qwali Night</span>
+                <video src="qqq.mp4" muted loop playsinline></video>
+            </div>
+            <div class="gallery-item" data-type="video">
+                <span class="video-badge">Farewell Video</span>
+                <video src="ccc.mp4" muted loop playsinline></video>
+            </div>
+             <div class="gallery-item" data-type="video">
+                <span class="video-badge">Sir Ali Hamza</span>
+                <video src="ddd.mp4" muted loop playsinline></video>
+            </div>
+        </div>
+    </section>
+
+    <section id="developer-profile">
+        <h2 class="section-title">System <span>Mainframe Developer</span></h2>
+        <div class="developer-container">
+            <div class="developer-card">
+                <div class="dev-avatar">
+                    <img src="demo image.jpeg" alt="Lead Architect Image">
+                </div>
+                <h3 class="dev-title">The Lead Architect</h3>
+                <p class="dev-role">Full-Stack Web Dev & Project Core</p>
+                <p class="dev-bio">
+                    "Is terminal ka code, analytics tracking, aur system architecture maine design kiya hai. Speed testing matrices control karne se lekar batch ke logs compile karne tak—everything is fully optimized."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="class-network">
+        <h2 class="section-title">Class <span>Mainframe Network</span></h2>
+        <button id="reveal-btn" class="btn btn-secondary">Access Nicknames Matrix</button>
+        
+        <div class="friends-wrapper" id="friends-matrix">
+            <div class="matrix-container">
+                <table class="matrix-table">
+                    <thead>
+                        <tr>
+                            <th>Identity Name</th>
+                            <th>Matrix Code / Nickname</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Sohaib</td><td><span class="friend-nickname">Kitabi Kira</span></td></tr>
+                        <tr><td>Ammar</td><td><span class="friend-nickname">Batoni</span></td></tr>
+                        <tr><td>Saeed Haral</td><td><span class="friend-nickname">Innocent</span></td></tr>
+                        <tr><td>Abdulrehman</td><td><span class="friend-nickname">Tharki</span></td></tr>
+                        <tr><td>Hussain Abbas</td><td><span class="friend-nickname">Pir sab</span></td></tr>
+                        <tr><td>Sami Ullah</td><td><span class="friend-nickname">Chachu</span></td></tr>
+                        <tr><td>Tayyab Dogar</td><td><span class="friend-nickname">Angrais</span></td></tr>
+                        <tr><td>Aoun Abas</td><td><span class="friend-nickname">chadar</span></td></tr>
+                        <tr><td>Ali Hussanin</td><td><span class="friend-nickname">friendy</span></td></tr>
+                        <tr><td>Ahmad Ansari</td><td><span class="friend-nickname">Charsi</span></td></tr>
+                        <tr><td>Talha</td><td><span class="friend-nickname">Creator</span></td></tr>
+                        <tr><td>Abu Bakar</td><td><span class="friend-nickname">Cheater</span></td></tr>
+                        <tr><td>Abdullah Atta</td><td><span class="friend-nickname">Bunker</span></td></tr>
+                        <tr><td>Faraz</td><td><span class="friend-nickname">Jf-17 Thunder</span></td></tr>
+                        <tr><td>Atif</td><td><span class="friend-nickname">Bhukha aadmi</span></td></tr>
+                        <tr><td>Waleed Abdullah</td><td><span class="friend-nickname">Pindan Wale</span></td></tr>
+                        <tr><td>Rehan</td><td><span class="friend-nickname">Klukter sab</span></td></tr>
+                        <tr><td>Asjad</td><td><span class="friend-nickname">Risky</span></td></tr>
+                        <tr><td>Saeed</td><td><span class="friend-nickname">3 Boney</span></td></tr>
+                        <tr><td>Gull Nawaz</td><td><span class="friend-nickname">Surili Awaz</span></td></tr>
+                        <tr><td>Tayyab</td><td><span class="friend-nickname">Joyia Sab</span></td></tr>
+                        <tr><td>Shaheer</td><td><span class="friend-nickname">Molvi</span></td></tr>
+                        <tr><td>Abdullah</td><td><span class="friend-nickname">Sharif</span></td></tr>
+                        <tr><td>Hamid</td><td><span class="friend-nickname">Sayed Sab</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="board">
+        <h2 class="section-title">Terminal <span>Anonymous Board</span></h2>
+        <div class="board-container">
+            <form id="msgForm">
+                <div class="form-group">
+                    <label for="username">Handle / Name:</label>
+                    <input type="text" id="username" placeholder="Anonymous Entity..." required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Transmission:</label>
+                    <textarea id="message" rows="4" placeholder="Apni memories ya messages yahan leave karein..." required></textarea>
+                </div>
+                <button type="submit" class="btn">Broadcast Log</button>
+            </form>
+
+            <div class="messages-list" id="msgList">
+                </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 The Quantum Terminal. Compiled by the Lead Developer.</p>
+    </footer>
+
+    <div class="quantum-lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightbox-close">&times;</span>
+        <span class="lightbox-arrow arrow-left" id="arrow-left">&lsaquo;</span>
+        <div class="lightbox-content-wrapper">
+            <img class="lightbox-img" id="lightbox-img" src="" alt="Enlarged Memory">
+            <video class="lightbox-video" id="lightbox-video" src="" controls loop playsinline></video>
+        </div>
+        <span class="lightbox-arrow arrow-right" id="arrow-right">&rsaquo;</span>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- NICKNAMES MATRIX TOGGLE ---
+            const revealBtn = document.getElementById('reveal-btn');
+            const friendsMatrix = document.getElementById('friends-matrix');
+
+            revealBtn.addEventListener('click', () => {
+                friendsMatrix.classList.toggle('show');
+                if (friendsMatrix.classList.contains('show')) {
+                    revealBtn.textContent = 'Terminate Matrix View';
+                    setTimeout(() => {
+                        friendsMatrix.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }, 200);
+                } else {
+                    revealBtn.textContent = 'Access Nicknames Matrix';
+                }
+            });
+
+            // --- ANONYMOUS BOARD SYSTEM WITH LOCAL STORAGE ---
+            const msgForm = document.getElementById('msgForm');
+            const msgList = document.getElementById('msgList');
+
+            // Default fallback message framework
+            const defaultMessage = {
+                user: "System_Root",
+                msg: "Memory leak detected! 2024-2026 batch logic too epic."
+            };
+
+            // LocalStorage se data load karne ka function
+            function loadMessages() {
+                msgList.innerHTML = ''; // Pehle list clear karein
+                let savedLogs = JSON.parse(localStorage.getItem('terminal_logs')) || [defaultMessage];
+                
+                savedLogs.forEach(log => {
+                    const item = document.createElement('div');
+                    item.className = 'msg-item';
+                    item.innerHTML = `<strong>${escapeHTML(log.user)}:</strong> ${escapeHTML(log.msg)}`;
+                    msgList.appendChild(item); // Chronological order maintain rakhne ke liye append
+                });
+            }
+
+            // XSS Protection ke liye helper function
+            function escapeHTML(str) {
+                return str.replace(/[&<>'"]/g, 
+                    tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+                );
+            }
+
+            // Form Submit handler
+            msgForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const user = document.getElementById('username').value.trim();
+                const msg = document.getElementById('message').value.trim();
+
+                if(!user || !msg) return;
+
+                // Naya log object prepare karein
+                const newLog = { user, msg };
+
+                // Pehle se saved arrays uthaein aur top par unshift karein
+                let savedLogs = JSON.parse(localStorage.getItem('terminal_logs')) || [defaultMessage];
+                savedLogs.unshift(newLog); // Naya message list ke top par aayega
+
+                // Data database (LocalStorage) me commit karein
+                localStorage.setItem('terminal_logs', JSON.stringify(savedLogs));
+
+                // UI refresh
+                loadMessages();
+                msgForm.reset();
+            });
+
+            // Initial Execution on System Boot
+            loadMessages();
+
+
+            // --- LIGHTBOX CAROUSEL SYSTEM ---
+            const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
+            const lightbox = document.getElementById('lightbox');
+            const lbImg = document.getElementById('lightbox-img');
+            const lbVideo = document.getElementById('lightbox-video');
+            const closeBtn = document.getElementById('lightbox-close');
+            const leftArrow = document.getElementById('arrow-left');
+            const rightArrow = document.getElementById('arrow-right');
+            
+            let currentIndex = 0;
+
+            function updateLightbox(index) {
+                const item = galleryItems[index];
+                const type = item.getAttribute('data-type');
+                
+                lbImg.style.display = 'none';
+                lbVideo.style.display = 'none';
+                lbVideo.pause();
+                lbVideo.src = '';
+
+                if (type === 'image') {
+                    const imgSrc = item.querySelector('img').src;
+                    lbImg.src = imgSrc;
+                    lbImg.style.display = 'block';
+                } else if (type === 'video') {
+                    const videoSrc = item.querySelector('video').src;
+                    lbVideo.src = videoSrc;
+                    lbVideo.style.display = 'block';
+                    lbVideo.play().catch(e => console.log("Auto-play blocked initially"));
+                }
+                currentIndex = index;
+            }
+
+            galleryItems.forEach((item, index) => {
+                item.addEventListener('click', () => {
+                    lightbox.classList.add('active');
+                    updateLightbox(index);
+                });
+            });
+
+            function closeLightbox() {
+                lightbox.classList.remove('active');
+                lbVideo.pause();
+                lbVideo.src = '';
+            }
+
+            closeBtn.addEventListener('click', closeLightbox);
+            
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox || e.target.classList.contains('lightbox-content-wrapper')) {
+                    closeLightbox();
+                }
+            });
+
+            leftArrow.addEventListener('click', (e) => {
+                e.stopPropagation();
+                let nextIndex = currentIndex - 1;
+                if (nextIndex < 0) nextIndex = galleryItems.length - 1;
+                updateLightbox(nextIndex);
+            });
+
+            rightArrow.addEventListener('click', (e) => {
+                e.stopPropagation();
+                let nextIndex = currentIndex + 1;
+                if (nextIndex >= galleryItems.length) nextIndex = 0;
+                updateLightbox(nextIndex);
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (!lightbox.classList.contains('active')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') leftArrow.click();
+                if (e.key === 'ArrowRight') rightArrow.click();
+            });
+        });
+    </script>
+</body>
+</html>
